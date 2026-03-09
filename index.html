@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Câmbio de Modelos — Guia de Troca de Marchas</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1f1f1f;
+    --border: #2a2a2a;
+    --accent: #e8c547;
+    --accent2: #e05c3a;
+    --accent3: #4ae3a0;
+    --text: #f0ede6;
+    --muted: #7a7570;
+    --danger: #e05c3a;
+    --warn: #e8c547;
+    --ok: #4ae3a0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .gear-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 16px;
+    animation: spin-slow 8s linear infinite;
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* TAGLINE STRIP */
+  .tagline-strip {
+    background: var(--accent);
+    color: #0d0d0d;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 4px;
+    margin: 0 auto 60px;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  /* SECTION TITLE */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* TASK SELECTOR */
+  .task-section {
+    margin-bottom: 48px;
+  }
+
+  .task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .task-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .task-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .task-card.active {
+    border-color: var(--accent);
+    background: #1d1c14;
+  }
+
+  .task-card.active::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,197,71,0.08), transparent);
+  }
+
+  .task-emoji {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .task-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .task-desc {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* INPUTS */
+  .inputs-section {
+    margin-bottom: 48px;
+  }
+
+  .input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  input[type="number"], select, textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    padding: 12px 14px;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  input[type="number"]:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+
+  select option {
+    background: var(--surface2);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-size: 0.8rem;
+  }
+
+  /* ANALYZE BUTTON */
+  .btn-analyze {
+    width: 100%;
+    padding: 18px;
+    background: var(--accent);
+    color: #0d0d0d;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-analyze:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232,197,71,0.25);
+  }
+
+  .btn-analyze:active {
+    transform: translateY(0);
+  }
+
+  /* RESULTS */
+  #results {
+    display: none;
+    animation: fade-up 0.5s ease forwards;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* GEAR RECOMMENDATION */
+  .gear-display {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 40px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .gear-sidebar {
+    background: var(--accent);
+    color: #0d0d0d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 24px;
+    min-width: 120px;
+    gap: 4px;
+  }
+
+  .gear-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .gear-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .gear-content {
+    background: var(--surface);
+    flex: 1;
+    padding: 28px 30px;
+  }
+
+  .gear-model {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .gear-reason {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .gear-analogy {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+    line-height: 1.5;
+  }
+
+  /* MODEL COMPARISON TABLE */
+  .comparison-table {
+    margin-bottom: 40px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .table-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    background: var(--surface2);
+    padding: 12px 20px;
+    gap: 10px;
+  }
+
+  .th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .table-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    padding: 16px 20px;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    transition: background 0.15s;
+    align-items: center;
+  }
+
+  .table-row:hover {
+    background: var(--surface2);
+  }
+
+  .table-row.recommended {
+    background: #1d1c14;
+    border-left: 3px solid var(--accent);
+  }
+
+  .model-name-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .model-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .model-gen {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .score-cell {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .badge-green { background: rgba(74,227,160,0.15); color: var(--ok); }
+  .badge-yellow { background: rgba(232,197,71,0.15); color: var(--warn); }
+  .badge-red { background: rgba(224,92,58,0.15); color: var(--danger); }
+  .badge-rec { background: var(--accent); color: #0d0d0d; }
+
+  /* COST BAR */
+  .cost-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+  }
+
+  .cost-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .cost-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  /* WARNING BOX */
+  .warning-box {
+    background: rgba(224,92,58,0.08);
+    border: 1px solid rgba(224,92,58,0.3);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .warning-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .warning-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--accent2);
+  }
+
+  .warning-text {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text);
+    opacity: 0.85;
+  }
+
+  /* GEARBOX VISUAL */
+  .gearbox-strip {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+    align-items: stretch;
+  }
+
+  .gear-slot {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 12px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .gear-slot.active-gear {
+    border-color: var(--accent);
+    background: #1d1c14;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(232,197,71,0.15);
+  }
+
+  .gear-slot-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--muted);
+    display: block;
+  }
+
+  .gear-slot.active-gear .gear-slot-num {
+    color: var(--accent);
+  }
+
+  .gear-slot-model {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    display: block;
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  .gear-slot.active-gear .gear-slot-model {
+    color: var(--text);
+  }
+
+  .gear-slot-use {
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 6px;
+    display: block;
+    line-height: 1.3;
+  }
+
+  /* OVERDRIVE WARNING */
+  .overdrive-banner {
+    background: linear-gradient(135deg, #1a1200, #1d0d00);
+    border: 1px solid rgba(232,197,71,0.4);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: none;
+  }
+
+  .overdrive-banner.show {
+    display: block;
+    animation: pulse-border 2s ease infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { border-color: rgba(232,197,71,0.4); }
+    50% { border-color: rgba(232,197,71,0.9); }
+  }
+
+  .overdrive-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .overdrive-text {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text);
+    opacity: 0.9;
+  }
+
+  /* SAVINGS CALC */
+  .savings-box {
+    background: rgba(74,227,160,0.07);
+    border: 1px solid rgba(74,227,160,0.2);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: none;
+  }
+
+  .savings-box.show { display: block; }
+
+  .savings-title {
+    font-weight: 700;
+    color: var(--ok);
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+
+  .savings-stat {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--ok);
+  }
+
+  .savings-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .input-row { grid-template-columns: 1fr; }
+    .table-header, .table-row { grid-template-columns: 2fr 1fr 1fr; }
+    .th:nth-child(4), .th:nth-child(5),
+    .table-row > *:nth-child(4), .table-row > *:nth-child(5) { display: none; }
+    .gearbox-strip { flex-wrap: wrap; }
+    .gear-slot { min-width: 80px; }
+    .gear-sidebar { min-width: 90px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <span class="gear-icon">⚙️</span>
+    <h1>Câmbio de <span>Modelos</span></h1>
+    <p class="subtitle">// não dirija na cidade em 5ª marcha</p>
+  </header>
+
+  <div class="tagline-strip">
+    Sonnet 4.6 no piloto automático é como deixar o carro no overdrive na cidade — você paga mais e não chega mais rápido
+  </div>
+
+  <!-- TASK TYPE -->
+  <div class="task-section">
+    <div class="section-label">01 — Tipo de Tarefa</div>
+    <div class="task-grid" id="taskGrid">
+      <div class="task-card active" data-task="simple" onclick="selectTask(this)">
+        <span class="task-emoji">⚡</span>
+        <div class="task-name">Script / Automação</div>
+        <div class="task-desc">n8n, funções, bash</div>
+      </div>
+      <div class="task-card" data-task="bug" onclick="selectTask(this)">
+        <span class="task-emoji">🐛</span>
+        <div class="task-name">Debug / Bug Fix</div>
+        <div class="task-desc">análise de erro, correção</div>
+      </div>
+      <div class="task-card" data-task="feature" onclick="selectTask(this)">
+        <span class="task-emoji">🏗️</span>
+        <div class="task-name">Feature Completa</div>
+        <div class="task-desc">componente, módulo, API</div>
+      </div>
+      <div class="task-card" data-task="architecture" onclick="selectTask(this)">
+        <span class="task-emoji">🧠</span>
+        <div class="task-name">Arquitetura / Design</div>
+        <div class="task-desc">sistema, padrões, decisões</div>
+      </div>
+      <div class="task-card" data-task="review" onclick="selectTask(this)">
+        <span class="task-emoji">🔍</span>
+        <div class="task-name">Code Review</div>
+        <div class="task-desc">análise, refatoração</div>
+      </div>
+      <div class="task-card" data-task="sql" onclick="selectTask(this)">
+        <span class="task-emoji">🗃️</span>
+        <div class="task-name">SQL / Dados</div>
+        <div class="task-desc">queries, otimização</div>
+      </div>
+      <div class="task-card" data-task="creative" onclick="selectTask(this)">
+        <span class="task-emoji">✍️</span>
+        <div class="task-name">Texto / Criativo</div>
+        <div class="task-desc">docs, redação, copy</div>
+      </div>
+      <div class="task-card" data-task="critical" onclick="selectTask(this)">
+        <span class="task-emoji">🚀</span>
+        <div class="task-name">Sistema Crítico</div>
+        <div class="task-desc">concorrência, bugs impossíveis</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUTS -->
+  <div class="inputs-section">
+    <div class="section-label">02 — Parâmetros</div>
+    <div class="input-row">
+      <div class="field">
+        <label>Tokens de Input (estimativa)</label>
+        <input type="number" id="inputTokens" value="800" min="100" max="200000" step="100">
+      </div>
+      <div class="field">
+        <label>Chamadas por dia (estimativa)</label>
+        <input type="number" id="callsPerDay" value="50" min="1" max="10000" step="10">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="field">
+        <label>Contexto longo? (20k+ tokens)</label>
+        <select id="longContext">
+          <option value="no">Não — contexto normal</option>
+          <option value="yes">Sim — muitos arquivos / docs</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Prioridade principal</label>
+        <select id="priority">
+          <option value="cost">💰 Menor custo possível</option>
+          <option value="balanced">⚖️ Equilíbrio custo/qualidade</option>
+          <option value="quality">🎯 Máxima qualidade</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-analyze" onclick="analyze()">
+    <span>⚙️</span> Engatar a Marcha Certa
+  </button>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div style="margin-top: 56px; margin-bottom: 32px;">
+      <div class="section-label">Resultado da Análise</div>
+    </div>
+
+    <!-- GEARBOX STRIP -->
+    <div class="section-label" style="margin-bottom: 14px;">Mapa de Marchas — Claude</div>
+    <div class="gearbox-strip" id="gearboxStrip">
+      <div class="gear-slot" data-gear="1">
+        <span class="gear-slot-num">1ª</span>
+        <span class="gear-slot-model">claude-3-haiku</span>
+        <span class="gear-slot-use">triagem rápida</span>
+      </div>
+      <div class="gear-slot" data-gear="2">
+        <span class="gear-slot-num">2ª</span>
+        <span class="gear-slot-model">claude-3.5-haiku</span>
+        <span class="gear-slot-use">scripts, automação leve</span>
+      </div>
+      <div class="gear-slot" data-gear="3">
+        <span class="gear-slot-num">3ª</span>
+        <span class="gear-slot-model">claude-haiku-4.5</span>
+        <span class="gear-slot-use">dev dia-a-dia, output rico</span>
+      </div>
+      <div class="gear-slot" data-gear="4">
+        <span class="gear-slot-num">4ª</span>
+        <span class="gear-slot-model">claude-3.7-sonnet</span>
+        <span class="gear-slot-use">features, arquitetura</span>
+      </div>
+      <div class="gear-slot" data-gear="5">
+        <span class="gear-slot-num">5ª</span>
+        <span class="gear-slot-model">claude-sonnet-4.6</span>
+        <span class="gear-slot-use">sistemas críticos, raciocínio complexo</span>
+      </div>
+    </div>
+
+    <!-- OVERDRIVE WARNING -->
+    <div class="overdrive-banner" id="overdriveBanner">
+      <div class="overdrive-title">⚠️ OVERDRIVE DETECTADO</div>
+      <div class="overdrive-text" id="overdriveText"></div>
+    </div>
+
+    <!-- MAIN RECOMMENDATION -->
+    <div class="gear-display" id="gearDisplay">
+      <div class="gear-sidebar">
+        <span class="gear-number" id="recGearNum">3ª</span>
+        <span class="gear-label">marcha</span>
+      </div>
+      <div class="gear-content">
+        <div class="gear-model" id="recModel">—</div>
+        <div class="gear-reason" id="recReason">—</div>
+        <div class="gear-analogy" id="recAnalogy">—</div>
+      </div>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <div class="section-label" style="margin-bottom: 14px;">Comparativo Completo</div>
+    <div class="comparison-table">
+      <div class="table-header">
+        <div class="th">Modelo</div>
+        <div class="th">Custo/1k out</div>
+        <div class="th">Capacidade</div>
+        <div class="th">Fit</div>
+        <div class="th">Status</div>
+      </div>
+      <div id="tableBody"></div>
+    </div>
+
+    <!-- SAVINGS BOX -->
+    <div class="savings-box" id="savingsBox">
+      <div class="savings-title">💰 Economia Estimada vs. Sonnet 4.6 no Piloto Automático</div>
+      <div class="savings-stat" id="savingsStat">—</div>
+      <div class="savings-desc" id="savingsDesc">—</div>
+    </div>
+
+    <!-- WARNING BOX -->
+    <div class="warning-box" id="warningBox" style="display:none">
+      <span class="warning-icon">🛑</span>
+      <div>
+        <div class="warning-title" id="warningTitle">—</div>
+        <div class="warning-text" id="warningText">—</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const MODELS = [
+  {
+    id: 'claude-3-haiku',
+    name: 'Claude 3 Haiku',
+    gen: '3ª geração',
+    gear: 1,
+    costPer1kOut: 0.00125,
+    costPer1kIn: 0.00025,
+    capability: 2,
+    label: 'Muito Baixo',
+    color: '#4ae3a0',
+    badgeClass: 'badge-green',
+    strengths: ['triagem', 'classificação', 'respostas rápidas'],
+    weaknesses: ['arquitetura', 'bugs complexos', 'raciocínio profundo']
+  },
+  {
+    id: 'claude-3.5-haiku',
+    name: 'Claude 3.5 Haiku',
+    gen: '3.5 geração',
+    gear: 2,
+    costPer1kOut: 0.004,
+    costPer1kIn: 0.0008,
+    capability: 3,
+    label: 'Baixo',
+    color: '#4ae3a0',
+    badgeClass: 'badge-green',
+    strengths: ['scripts', 'automações', 'funções isoladas'],
+    weaknesses: ['arquitetura', 'contexto longo', 'raciocínio profundo']
+  },
+  {
+    id: 'claude-haiku-4.5',
+    name: 'Claude Haiku 4.5',
+    gen: '4ª geração',
+    gear: 3,
+    costPer1kOut: 0.005,
+    costPer1kIn: 0.0008,
+    capability: 4,
+    label: 'Baixo-Médio',
+    color: '#4ae3a0',
+    badgeClass: 'badge-green',
+    strengths: ['dev diário', 'automações', 'output generoso', 'features simples'],
+    weaknesses: ['arquitetura crítica', 'sistemas distribuídos']
+  },
+  {
+    id: 'claude-3.7-sonnet',
+    name: 'Claude 3.7 Sonnet',
+    gen: '3.7 geração',
+    gear: 4,
+    costPer1kOut: 0.015,
+    costPer1kIn: 0.003,
+    capability: 7,
+    label: 'Médio',
+    color: '#e8c547',
+    badgeClass: 'badge-yellow',
+    strengths: ['features completas', 'arquitetura', 'thinking mode', 'bugs lógicos'],
+    weaknesses: ['latência com thinking', 'custo em volume']
+  },
+  {
+    id: 'claude-sonnet-4.6',
+    name: 'Claude Sonnet 4.6',
+    gen: '4.6 geração',
+    gear: 5,
+    costPer1kOut: 0.015,
+    costPer1kIn: 0.003,
+    capability: 9,
+    label: 'Alto',
+    color: '#e05c3a',
+    badgeClass: 'badge-red',
+    strengths: ['raciocínio avançado', 'sistemas críticos', 'contexto grande', 'nova geração'],
+    weaknesses: ['custo em uso cotidiano']
+  }
+];
+
+const TASK_CONFIG = {
+  simple: { gearRec: 3, label: 'Script / Automação', reason: 'Tarefas de automação e scripts não precisam de raciocínio profundo. O Haiku 4.5 entrega output generoso com boa qualidade a uma fração do custo.' },
+  bug: { gearRec: 4, label: 'Debug / Bug Fix', reason: 'Bugs exigem raciocínio sobre estado e contexto. O 3.7 Sonnet com Thinking Mode identifica erros lógicos que modelos menores deixam passar.' },
+  feature: { gearRec: 4, label: 'Feature Completa', reason: 'Desenvolvimento de features requer entender domínio, edge cases e integração. O 3.7 Sonnet é o sweet spot aqui.' },
+  architecture: { gearRec: 5, label: 'Arquitetura / Design', reason: 'Decisões arquiteturais têm custo de erro alto. Aqui o Sonnet 4.6 justifica o investimento — é raciocínio de longo prazo.' },
+  review: { gearRec: 3, label: 'Code Review', reason: 'Review de código para padrões e performance vai bem com o Haiku 4.5. Sobe para 3.7 só se o código for altamente crítico.' },
+  sql: { gearRec: 3, label: 'SQL / Dados', reason: 'Queries SQL e otimizações são tarefas estruturadas onde o Haiku 4.5 brilha. Syntax e lógica SQL são domínio bem coberto.' },
+  creative: { gearRec: 2, label: 'Texto / Criativo', reason: 'Texto e copy não exigem raciocínio técnico profundo. O 3.5 Haiku produz conteúdo fluente a custo mínimo.' },
+  critical: { gearRec: 5, label: 'Sistema Crítico', reason: 'Concorrência, race conditions, e bugs impossíveis — estes são os casos que justificam o Sonnet 4.6. Use sem culpa.' }
+};
+
+const ANALOGIES = {
+  1: '1ª marcha: cidade congestionada, partida do sinal — potência máxima, distância mínima.',
+  2: '2ª marcha: rua residencial — movimento suave, controle total, sem desperdiçar combustível.',
+  3: '3ª marcha: avenida urbana — velocidade de cruzeiro, o gear mais usado no dia a dia.',
+  4: '4ª marcha: rodovia estadual — você pisa fundo quando precisa, mas ainda tem controle de custo.',
+  5: '5ª marcha: estrada longa e aberta — máxima eficiência em alta velocidade. Na cidade, isso queima combustível à toa.'
+};
+
+let selectedTask = 'simple';
+
+function selectTask(el) {
+  document.querySelectorAll('.task-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedTask = el.dataset.task;
+}
+
+function analyze() {
+  const inputTokens = parseInt(document.getElementById('inputTokens').value) || 800;
+  const callsPerDay = parseInt(document.getElementById('callsPerDay').value) || 50;
+  const longContext = document.getElementById('longContext').value;
+  const priority = document.getElementById('priority').value;
+
+  let taskCfg = TASK_CONFIG[selectedTask];
+  let recommendedGear = taskCfg.gearRec;
+
+  // Adjust gear based on priority
+  if (priority === 'cost' && recommendedGear > 1) recommendedGear = Math.max(1, recommendedGear - 1);
+  if (priority === 'quality' && recommendedGear < 5) recommendedGear = Math.min(5, recommendedGear + 1);
+
+  // Long context bumps up
+  if (longContext === 'yes' && recommendedGear < 4) recommendedGear = 4;
+
+  const recModel = MODELS.find(m => m.gear === recommendedGear);
+  const sonnet46 = MODELS.find(m => m.gear === 5);
+
+  // Calculate costs per month (30 days)
+  const outputTokensEst = 3000; // avg
+  const monthCalls = callsPerDay * 30;
+
+  const recMonthlyCost = monthCalls * ((inputTokens / 1000 * recModel.costPer1kIn) + (outputTokensEst / 1000 * recModel.costPer1kOut));
+  const sonnetMonthlyCost = monthCalls * ((inputTokens / 1000 * sonnet46.costPer1kIn) + (outputTokensEst / 1000 * sonnet46.costPer1kOut));
+  const savings = sonnetMonthlyCost - recMonthlyCost;
+  const savingsPct = ((savings / sonnetMonthlyCost) * 100).toFixed(0);
+
+  // Render gear strip
+  document.querySelectorAll('.gear-slot').forEach(s => {
+    s.classList.remove('active-gear');
+    if (parseInt(s.dataset.gear) === recommendedGear) s.classList.add('active-gear');
+  });
+
+  // Render main recommendation
+  document.getElementById('recGearNum').textContent = recommendedGear + 'ª';
+  document.getElementById('recModel').textContent = recModel.name;
+  document.getElementById('recReason').textContent = taskCfg.reason;
+  document.getElementById('recAnalogy').textContent = ANALOGIES[recommendedGear];
+
+  // Overdrive detection
+  const overdrive = document.getElementById('overdriveBanner');
+  if (recommendedGear <= 3 && selectedTask !== 'critical' && selectedTask !== 'architecture') {
+    overdrive.classList.add('show');
+    document.getElementById('overdriveText').textContent =
+      `Usar o Sonnet 4.6 para "${taskCfg.label}" é overdrive puro. Você está pagando ${((sonnetMonthlyCost / recMonthlyCost) - 1) * 100 | 0}% a mais por um resultado que o ${recModel.name} entrega com igual competência. É como ligar o turbo para ir ao mercado da esquina.`;
+  } else {
+    overdrive.classList.remove('show');
+  }
+
+  // Render table
+  const tableBody = document.getElementById('tableBody');
+  const maxCost = Math.max(...MODELS.map(m => m.costPer1kOut));
+
+  tableBody.innerHTML = MODELS.map(m => {
+    const isRec = m.gear === recommendedGear;
+    const fit = getFit(m.gear, recommendedGear);
+    const monthlyCost = monthCalls * ((inputTokens / 1000 * m.costPer1kIn) + (outputTokensEst / 1000 * m.costPer1kOut));
+    const barWidth = (m.costPer1kOut / maxCost * 100).toFixed(0);
+    const barColor = m.gear <= 3 ? '#4ae3a0' : m.gear === 4 ? '#e8c547' : '#e05c3a';
+
+    return `
+      <div class="table-row ${isRec ? 'recommended' : ''}">
+        <div class="model-name-cell">
+          <span class="model-name">${m.name} ${isRec ? '<span class="badge badge-rec">✓ ideal</span>' : ''}</span>
+          <span class="model-gen">${m.gen} · ${m.gear}ª marcha</span>
+        </div>
+        <div class="cost-bar-wrap score-cell">
+          <div class="cost-bar"><div class="cost-bar-fill" style="width:${barWidth}%;background:${barColor}"></div></div>
+          <span>$${m.costPer1kOut.toFixed(4)}</span>
+        </div>
+        <div class="score-cell">
+          ${'●'.repeat(m.capability)}${'○'.repeat(10 - m.capability)}
+        </div>
+        <div>
+          <span class="badge ${fit.badgeClass}">${fit.label}</span>
+        </div>
+        <div class="score-cell" style="color:var(--muted);font-size:0.7rem">
+          ~$${monthlyCost.toFixed(2)}/mês
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Savings box
+  const savingsBox = document.getElementById('savingsBox');
+  if (recommendedGear < 5 && savings > 0) {
+    savingsBox.classList.add('show');
+    document.getElementById('savingsStat').textContent = `$${savings.toFixed(2)}/mês economizados (${savingsPct}% menos)`;
+    document.getElementById('savingsDesc').textContent =
+      `Baseado em ${callsPerDay} chamadas/dia × 30 dias, input de ~${inputTokens} tokens, output médio de 3.000 tokens. Usando ${recModel.name} vs. Sonnet 4.6.`;
+  } else {
+    savingsBox.classList.remove('show');
+  }
+
+  // Warning box
+  const warningBox = document.getElementById('warningBox');
+  if (recommendedGear === 5) {
+    warningBox.style.display = 'flex';
+    document.getElementById('warningTitle').textContent = '5ª marcha — uso justificado, mas atenção ao volume';
+    document.getElementById('warningText').textContent =
+      `Para "${taskCfg.label}", o Sonnet 4.6 é a escolha certa. Mas se você usa esta marcha para TODAS as tarefas do dia, revise. Automatize a triagem: use modelos menores para pré-processamento e suba para o 4.6 só quando o contexto exigir.`;
+  } else {
+    warningBox.style.display = 'none';
+  }
+
+  // Show results
+  const results = document.getElementById('results');
+  results.style.display = 'block';
+  results.style.animation = 'none';
+  results.offsetHeight; // reflow
+  results.style.animation = 'fade-up 0.5s ease forwards';
+
+  setTimeout(() => {
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function getFit(gear, recGear) {
+  const diff = gear - recGear;
+  if (diff === 0) return { label: 'Ideal', badgeClass: 'badge-rec' };
+  if (diff < 0 && diff >= -1) return { label: 'Aceitável', badgeClass: 'badge-yellow' };
+  if (diff < -1) return { label: 'Subcapaz', badgeClass: 'badge-red' };
+  if (diff === 1) return { label: 'Superdimensionado', badgeClass: 'badge-yellow' };
+  return { label: 'Overdrive', badgeClass: 'badge-red' };
+}
+</script>
+</body>
+</html>
